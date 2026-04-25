@@ -4,29 +4,44 @@
 //
 //  Created by Dinod Tharinda on 2026-04-23.
 //
-
+import SDWebImage
 import UIKit
 
 class ViewController: UIViewController {
     
     
-    var data =  ["Hellow","world","sdf","asdfas","asdfasdf","asdfasfd","asdfas"]
+    var data: [TrendingMovie] =  []
+    var movieViewModel = MovieViewModel()
 
+    @IBOutlet weak var labelSeeAll: UILabel!
+    @IBOutlet weak var imageHero: UIImageView!
     @IBOutlet weak var collectionViewTrending: UICollectionView!
     override func viewDidLoad() {
         super.viewDidLoad()
-//        // Set the height constraint
-//        let heightConstraint = collectionViewTrending.heightAnchor.constraint(equalToConstant: 254)
-//        
-//        let widthConstraint = collectionViewTrending.widthAnchor.constraint(equalToConstant: 140)
-//        heightConstraint.isActive = true
+       
+        
+        SDWebImageManager.shared.imageCache.clear?(with: .all)
+        
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(labelTapped))
+        labelSeeAll.addGestureRecognizer(tapGesture)
+        
     }
     
     
     override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        imageHero.clipsToBounds = true
+        imageHero.layer.cornerRadius = 8
+        labelSeeAll.isUserInteractionEnabled = true
+        collectionViewTrending.showsHorizontalScrollIndicator = false
+        collectionViewTrending.showsVerticalScrollIndicator = false
         setupCollectionView()
+        getTrendingMovie()
+        
+        
+       
     }
-    
+
     
     func setupCollectionView(){
         collectionViewTrending.delegate = self
@@ -36,7 +51,40 @@ class ViewController: UIViewController {
         TendingCollectionViewCell.register(tableView: collectionViewTrending)
     }
     
-
+    @objc func labelTapped() {
+        performSegue(withIdentifier: "showSearchScreen", sender: nil)
+    }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "showDetailsScreen" {
+           
+            let desVC = segue.destination as! DetailsViewController
+            desVC.data = sender as? TrendingMovie
+        }
+    }
+    
+    func getTrendingMovie(){
+        DispatchQueue.global(qos: .background).async { [self] in
+            Task{
+                await movieViewModel.getTrendingMovies()
+                
+                Task { @MainActor in
+                    self.data = movieViewModel.tredingMovies
+                    reloadData()
+                }
+                
+            }
+            
+        }
+    }
+    
+    func reloadData(){
+        DispatchQueue.main.async{ [weak self] in
+            guard let `self` = self else { return }
+            self.collectionViewTrending.reloadData()
+        }
+       
+    }
 }
 
 
@@ -51,14 +99,24 @@ extension ViewController : UICollectionViewDataSource {
             indexPath: indexPath
         )
         
+        cell.setupData(movie: data[indexPath.row])
+        
         return cell
     }
     
-    
-
 }
 
 extension ViewController : UICollectionViewDelegate{
+    
+    func collectionView(
+        _ collectionView: UICollectionView,
+        didSelectItemAt indexPath: IndexPath
+    ) {
+        performSegue(
+            withIdentifier: "showDetailsScreen",
+            sender: data[indexPath.row]
+        )
+    }
     
 }
 

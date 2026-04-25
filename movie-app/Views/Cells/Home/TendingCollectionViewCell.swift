@@ -6,10 +6,13 @@
 //
 
 import UIKit
+import SDWebImage
 
 class TendingCollectionViewCell: UICollectionViewCell {
     static var nibName:String { String(describing: self)}
-
+    
+    @IBOutlet weak var imagePoster: UIImageView!
+    @IBOutlet weak var labelMovieName: UILabel!
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
@@ -28,6 +31,18 @@ class TendingCollectionViewCell: UICollectionViewCell {
         
         return cell;
         
+    }
+    
+    
+    func setupData(movie:TrendingMovie){
+        imagePoster.clipsToBounds = true
+        imagePoster.layer.cornerRadius = 4 
+        labelMovieName.text = movie.title
+        let posterPath = movie.posterPath ?? ""
+        let fullURLString = Constants.imagePathURL + "w500\(posterPath)"
+        if let url = URL(string: fullURLString) {
+            imagePoster.sd_setImage(with: url, placeholderImage: UIImage(named: "placeholder"))
+        }
     }
 
 }

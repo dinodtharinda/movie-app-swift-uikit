@@ -8,22 +8,47 @@
 import UIKit
 
 class DetailsViewController: UIViewController {
+    var data: TrendingMovie!
 
+    @IBOutlet weak var tableView: UITableView!
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // Do any additional setup after loading the view.
+        setupTableView()
     }
     
+    func setupTableView(){
+        tableView.delegate = self
+        tableView.dataSource = self
 
-    /*
-    // MARK: - Navigation
+        MovieTableViewCell.register(inTableView: tableView)
 
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
     }
-    */
 
+}
+
+
+extension DetailsViewController: UITableViewDataSource {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        0
+    }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = MovieTableViewCell.dequeue(from: tableView)
+        return cell
+    }
+}
+
+
+extension DetailsViewController:UITableViewDelegate{
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        let headerOwner = DetailsTableHeader(reuseIdentifier: nil)
+        let nibObjects = Bundle.main.loadNibNamed(DetailsTableHeader.nibName, owner: headerOwner)
+        return nibObjects?.first as? UIView
+    }
+
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        438
+    }
+    
 }

@@ -9,10 +9,28 @@ import Foundation
 import Combine
 
 
-
-@MainActor
-class ViewModel : ObservableObject{
-    @Published var e: String = ""
+class MovieViewModel {
+    var e: String = ""
+    var tredingMovies: [TrendingMovie]! = []
+    var isLoading: Bool = false
+    
+    var movieService : MovieServiceProtocol
+    
+    init(movieService: MovieServiceProtocol = MovieService()) {
+        self.movieService = movieService
+    }
+    
+    
+    func getTrendingMovies ()async{
+            do {
+                let movies = try await movieService.getTrendingMovies()
+                tredingMovies = movies.results
+                print(tredingMovies.count)
+                print("done!")
+            }catch{
+                print(error)
+            }
+    }
     
 }
 
