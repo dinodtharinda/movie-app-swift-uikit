@@ -16,50 +16,59 @@ class ViewController: UIViewController {
     @IBOutlet weak var labelSeeAll: UILabel!
     @IBOutlet weak var imageHero: UIImageView!
     @IBOutlet weak var collectionViewTrending: UICollectionView!
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-       
-        
-        SDWebImageManager.shared.imageCache.clear?(with: .all)
-        
-        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(labelTapped))
-        labelSeeAll.addGestureRecognizer(tapGesture)
         
     }
     
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        imageHero.clipsToBounds = true
-        imageHero.layer.cornerRadius = 8
-        labelSeeAll.isUserInteractionEnabled = true
-        collectionViewTrending.showsHorizontalScrollIndicator = false
-        collectionViewTrending.showsVerticalScrollIndicator = false
+        setupHeroImage()
+        setupSeeAllButton()
         setupCollectionView()
         getTrendingMovie()
+    }
+    
+    func setupSeeAllButton(){
+        labelSeeAll.isUserInteractionEnabled = true
         
-        
-       
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(labelTapped))
+                
+                // 3. Add it to the label
+        labelSeeAll.addGestureRecognizer(tapGesture)
+    }
+    
+    
+    
+    func setupHeroImage(){
+        imageHero.clipsToBounds = true
+        imageHero.layer.cornerRadius = 8
     }
 
     
     func setupCollectionView(){
+        collectionViewTrending.showsHorizontalScrollIndicator = false
+        collectionViewTrending.showsVerticalScrollIndicator = false
         collectionViewTrending.delegate = self
         collectionViewTrending.dataSource = self
-        
-        
         TendingCollectionViewCell.register(tableView: collectionViewTrending)
     }
-    
+
     @objc func labelTapped() {
         performSegue(withIdentifier: "showSearchScreen", sender: nil)
     }
     
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "showDetailsScreen" {
-           
             let desVC = segue.destination as! DetailsViewController
-            desVC.data = sender as? TrendingMovie
+            guard let movie = sender as? TrendingMovie else {
+                print("Error: Sender is not a TrendingMovie. It is actually: \(type(of: sender))")
+                return
+            }
+            desVC.movie = movie
         }
     }
     
@@ -67,7 +76,6 @@ class ViewController: UIViewController {
         DispatchQueue.global(qos: .background).async { [self] in
             Task{
                 await movieViewModel.getTrendingMovies()
-                
                 Task { @MainActor in
                     self.data = movieViewModel.tredingMovies
                     reloadData()
@@ -98,16 +106,13 @@ extension ViewController : UICollectionViewDataSource {
             tableView: collectionView,
             indexPath: indexPath
         )
-        
         cell.setupData(movie: data[indexPath.row])
-        
         return cell
     }
     
 }
 
 extension ViewController : UICollectionViewDelegate{
-    
     func collectionView(
         _ collectionView: UICollectionView,
         didSelectItemAt indexPath: IndexPath

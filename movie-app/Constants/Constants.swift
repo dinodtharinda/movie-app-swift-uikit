@@ -19,4 +19,5 @@ class Constants {
     
     
     static let getTrendingMoviesURL = "/3/trending/movie/day?language=en-US"
+    static let getMovieById = "/3/movie/"
 }

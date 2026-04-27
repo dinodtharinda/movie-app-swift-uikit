@@ -41,7 +41,7 @@ final class NetworkManager : NetworkManagerProtocol{
         headers: HTTPHeaders? = nil,
         responseType: T.Type
     ) async throws -> T {
-        print("calling api")
+        
         let urlString = baseURL + endpoint
 
         let data = try await session.request(
@@ -54,7 +54,7 @@ final class NetworkManager : NetworkManagerProtocol{
         .validate()
         .serializingData()
         .value
-        print(data)
+        
 
         guard !data.isEmpty else {
             print("Error: emptyResponse")
@@ -68,7 +68,7 @@ final class NetworkManager : NetworkManagerProtocol{
             print("Error: mappingFailed")
             throw NetworkError.mappingFailed
         }
-        print("fetched!")
+ 
         return mappedObject
     }
 }

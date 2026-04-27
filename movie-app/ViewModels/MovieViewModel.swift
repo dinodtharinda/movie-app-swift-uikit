@@ -32,5 +32,18 @@ class MovieViewModel {
             }
     }
     
+    func getTrendingMovieById(id:Int)async -> MovieDetails?{
+        do {
+            let movie = try await movieService.getTrendingMovieById(id: id )
+            print("by id done")
+            
+            return movie
+           
+        }catch{
+            print(error)
+        }
+        return nil
+    }
+    
 }
 

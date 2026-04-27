@@ -9,6 +9,7 @@ import UIKit
 
 class SearchViewController: UIViewController {
 
+    @IBOutlet weak var ButtonBack: UIImageView!
     @IBOutlet weak var tableViewSearch: UITableView!
     
     var movieViewModel = MovieViewModel()
@@ -18,11 +19,28 @@ class SearchViewController: UIViewController {
         super.viewDidLoad()
         setupCollectionView()
         getTrendingMovie()
+        setupBackButton()
+        self.navigationController?.isNavigationBarHidden = true
     }
+
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
+    }
+    
+    
+    func setupBackButton(){
+        ButtonBack.isUserInteractionEnabled = true
+        
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(pressedButton))
+                
+                // 3. Add it to the label
+        ButtonBack.addGestureRecognizer(tapGesture)
+    }
+    
+    @objc func pressedButton() {
+        self.navigationController!.popViewController(animated: true)
     }
     
     func setupCollectionView(){
@@ -59,7 +77,10 @@ class SearchViewController: UIViewController {
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "showDetailsScreen"{
             let desVC = segue.destination as! DetailsViewController
-            desVC.data = sender as? TrendingMovie
+            guard let movie =  sender as? TrendingMovie else{
+                return
+            }
+            desVC.movie = movie
         }
     }
     
@@ -92,9 +113,18 @@ extension SearchViewController : UITableViewDelegate{
         _ tableView: UITableView,
         didSelectRowAt indexPath: IndexPath
     ) {
-        performSegue(
-            withIdentifier: "showDetailsScreen",
-            sender: data[indexPath.row]
-        )
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        let destinationVC = storyboard.instantiateViewController(
+            withIdentifier: "DetailsViewController"
+        ) as! DetailsViewController
+        
+        destinationVC.movie = data[indexPath.row]
+        
+        
+        self.navigationController?.pushViewController(destinationVC, animated: true)
+//        performSegue(
+//            withIdentifier: "showDetailsScreen",
+//            sender: data[indexPath.row]
+//        )
     }
 }
