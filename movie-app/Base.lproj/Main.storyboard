@@ -99,6 +99,12 @@ of the Apes</string>
                                                             <constraint firstItem="GfT-XM-ugV" firstAttribute="top" secondItem="9fn-61-nzq" secondAttribute="top" constant="8" id="Yzk-QF-rTO"/>
                                                             <constraint firstAttribute="width" constant="131.25" id="pwB-eE-Rsa"/>
                                                         </constraints>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="boolean" keyPath="clipsToBounds" value="YES"/>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                                <integer key="value" value="8"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
                                                     </view>
                                                 </subviews>
                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -288,6 +294,7 @@ of the Apes</string>
                                 <color key="backgroundColor" systemColor="tertiarySystemGroupedBackgroundColor"/>
                             </activityIndicatorView>
                         </subviews>
+                        <viewLayoutGuide key="safeArea" id="hFI-ci-fb0"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="brY-N1-VlM" firstAttribute="top" secondItem="Q5F-TI-4tz" secondAttribute="top" id="6zY-wb-jO5"/>
@@ -330,7 +337,7 @@ of the Apes</string>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="dzv-iD-g8d"/>
+        <segue reference="YBs-1V-ogn"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="arrow.backward" catalog="system" width="128" height="95"/>

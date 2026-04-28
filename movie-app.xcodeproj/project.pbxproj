@@ -10,6 +10,7 @@
 		4335B3452F9B6084000F7F32 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 4335B3442F9B6084000F7F32 /* Alamofire */; };
 		4335B3482F9B6142000F7F32 /* ObjectMapper in Frameworks */ = {isa = PBXBuildFile; productRef = 4335B3472F9B6142000F7F32 /* ObjectMapper */; };
 		437EE9242F9B771B00D553BC /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = 437EE9232F9B771B00D553BC /* SDWebImage */; };
+		438EF17B2FA06E9B001FE6BE /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 438EF17A2FA06E9B001FE6BE /* GRDB */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -45,6 +46,7 @@
 				437EE9242F9B771B00D553BC /* SDWebImage in Frameworks */,
 				4335B3482F9B6142000F7F32 /* ObjectMapper in Frameworks */,
 				4335B3452F9B6084000F7F32 /* Alamofire in Frameworks */,
+				438EF17B2FA06E9B001FE6BE /* GRDB in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -90,6 +92,7 @@
 				4335B3442F9B6084000F7F32 /* Alamofire */,
 				4335B3472F9B6142000F7F32 /* ObjectMapper */,
 				437EE9232F9B771B00D553BC /* SDWebImage */,
+				438EF17A2FA06E9B001FE6BE /* GRDB */,
 			);
 			productName = "movie-app";
 			productReference = 431DDB142F9A21700056C282 /* movie-app.app */;
@@ -123,6 +126,7 @@
 				4335B3432F9B6084000F7F32 /* XCRemoteSwiftPackageReference "Alamofire" */,
 				4335B3462F9B6142000F7F32 /* XCRemoteSwiftPackageReference "ObjectMapper" */,
 				437EE9222F9B771B00D553BC /* XCRemoteSwiftPackageReference "SDWebImage" */,
+				438EF1792FA06E9B001FE6BE /* XCRemoteSwiftPackageReference "GRDB" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 431DDB152F9A21700056C282 /* Products */;
@@ -380,6 +384,14 @@
 				minimumVersion = 5.21.7;
 			};
 		};
+		438EF1792FA06E9B001FE6BE /* XCRemoteSwiftPackageReference "GRDB" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/groue/GRDB.swift";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -397,6 +409,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 437EE9222F9B771B00D553BC /* XCRemoteSwiftPackageReference "SDWebImage" */;
 			productName = SDWebImage;
+		};
+		438EF17A2FA06E9B001FE6BE /* GRDB */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 438EF1792FA06E9B001FE6BE /* XCRemoteSwiftPackageReference "GRDB" */;
+			productName = GRDB;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

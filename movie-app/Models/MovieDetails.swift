@@ -10,6 +10,8 @@ import ObjectMapper
 
 // MARK: - MovieDetails
 struct MovieDetails: Mappable {
+    
+    
     var id: Int?
     var title: String?
     var originalTitle: String?
