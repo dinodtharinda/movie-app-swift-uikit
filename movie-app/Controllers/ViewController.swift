@@ -10,11 +10,14 @@ import UIKit
 class ViewController: UIViewController {
     
     
+    @IBOutlet weak var labelHeroTitle: UILabel!
+    @IBOutlet weak var imageHero: UIImageView!
     var data: [TrendingMovie] =  []
     var movieViewModel = MovieViewModel()
+    
 
     @IBOutlet weak var labelSeeAll: UILabel!
-    @IBOutlet weak var imageHero: UIImageView!
+
     @IBOutlet weak var collectionViewTrending: UICollectionView!
     
     
@@ -26,7 +29,6 @@ class ViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        setupHeroImage()
         setupSeeAllButton()
         setupCollectionView()
         getTrendingMovie()
@@ -35,17 +37,10 @@ class ViewController: UIViewController {
     func setupSeeAllButton(){
         labelSeeAll.isUserInteractionEnabled = true
         
-        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(labelTapped))
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(seeAllTapped))
                 
                 // 3. Add it to the label
         labelSeeAll.addGestureRecognizer(tapGesture)
-    }
-    
-    
-    
-    func setupHeroImage(){
-        imageHero.clipsToBounds = true
-        imageHero.layer.cornerRadius = 8
     }
 
     
@@ -56,8 +51,37 @@ class ViewController: UIViewController {
         collectionViewTrending.dataSource = self
         TendingCollectionViewCell.register(tableView: collectionViewTrending)
     }
+    
+    func setupHero(movie:TrendingMovie){
+        DispatchQueue.main.async{ [weak self] in
+            guard let `self` = self else { return }
+            imageHero.isUserInteractionEnabled = true
+            
+            let tapGesture = UITapGestureRecognizer(target: self, action: #selector(heroTapped))
+            imageHero.addGestureRecognizer(tapGesture)
+                    // 3. Add it to the label
+            self.imageHero.clipsToBounds = true
+            self.imageHero.layer.cornerRadius = 8
+            self.labelHeroTitle.text = movie.title
+            let posterPath = movie.backdropPath ?? ""
+            let fullURLString = Constants.imagePathURL + "w500\(posterPath)"
+            if let url = URL(string: fullURLString) {
+                imageHero
+                    .sd_setImage(
+                        with: url,
+                        placeholderImage: UIImage(named: "placeholder")
+                    )
+            }
+           
+            
+        }
+        
+    }
+    @objc func heroTapped() {
+        performSegue(withIdentifier: "showDetailsScreen", sender: data[0])
+    }
 
-    @objc func labelTapped() {
+    @objc func seeAllTapped() {
         performSegue(withIdentifier: "showSearchScreen", sender: nil)
     }
     
@@ -73,11 +97,24 @@ class ViewController: UIViewController {
     }
     
     func getTrendingMovie(){
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else { return }
+            
+            if let movies = self.movieViewModel.tredingMovies , !movies.isEmpty{
+                self.data = movies
+                setupHero(movie: data[0])
+                reloadData()
+            }
+        }
+        
+        
         DispatchQueue.global(qos: .background).async { [self] in
             Task{
                 await movieViewModel.getTrendingMovies()
                 Task { @MainActor in
                     self.data = movieViewModel.tredingMovies
+            
+                    setupHero(movie: data[0])
                     reloadData()
                 }
                 
@@ -98,7 +135,7 @@ class ViewController: UIViewController {
 
 extension ViewController : UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        data.count
+        data.count - 1
     }
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
@@ -106,7 +143,7 @@ extension ViewController : UICollectionViewDataSource {
             tableView: collectionView,
             indexPath: indexPath
         )
-        cell.setupData(movie: data[indexPath.row])
+        cell.setupData(movie: data[indexPath.row + 1])
         return cell
     }
     
@@ -126,7 +163,7 @@ extension ViewController : UICollectionViewDelegate{
     ) {
         performSegue(
             withIdentifier: "showDetailsScreen",
-            sender: data[indexPath.row]
+            sender: data[indexPath.row + 1]
         )
     }
     

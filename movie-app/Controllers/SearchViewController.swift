@@ -9,8 +9,8 @@ import UIKit
 
 class SearchViewController: UIViewController {
 
-    @IBOutlet weak var ButtonBack: UIImageView!
-    @IBOutlet weak var tableViewSearch: UITableView!
+    @IBOutlet private weak var ButtonBack: UIImageView!
+    @IBOutlet private weak var tableViewSearch: UITableView!
     
     var movieViewModel = MovieViewModel()
     
@@ -52,6 +52,16 @@ class SearchViewController: UIViewController {
     }
     
     func getTrendingMovie(){
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else { return }
+            
+            if let movies = self.movieViewModel.tredingMovies , !movies.isEmpty{
+                self.data = movies
+                
+                reloadData()
+            }
+        }
+        
         DispatchQueue.global(qos: .background).async { [self] in
             Task{
                 await movieViewModel.getTrendingMovies()

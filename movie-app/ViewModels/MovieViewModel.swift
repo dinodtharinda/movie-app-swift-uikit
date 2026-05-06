@@ -18,6 +18,7 @@ class MovieViewModel {
     
     init(movieService: MovieServiceProtocol = MovieService()) {
         self.movieService = movieService
+        tredingMovies = movieService.loadLocalMovieData().results
     }
     
     

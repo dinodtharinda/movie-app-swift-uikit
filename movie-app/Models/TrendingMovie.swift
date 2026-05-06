@@ -18,6 +18,10 @@ class TrendingMovieList: Mappable {
     var totalResults: Int?
 
     required init?(map: Map) {}
+    
+    init(results: [TrendingMovie]) {
+        self.results = results
+    }
 
     func mapping(map: Map) {
         page         <- map["page"]
@@ -29,6 +33,7 @@ class TrendingMovieList: Mappable {
 
 class TrendingMovie: Mappable {
     var id: Int?
+    var sortId: Int?
     var title: String?
     var originalTitle: String?
     var overview: String?
@@ -45,9 +50,28 @@ class TrendingMovie: Mappable {
     var softcore: Bool?
 
     required init?(map: Map) {}
+    
+    init(
+     id: Int?,
+     sortId: Int?,
+     title: String?,
+     originalTitle: String?,
+     posterPath: String?,
+     backdropPath: String?,
+     voteAverage: Double?,) {
+        self.id = id
+        self.sortId = sortId
+        self.title = title
+        self.originalTitle = originalTitle
+        self.posterPath = posterPath
+        self.backdropPath = backdropPath
+        self.voteAverage = voteAverage
+
+    }
 
     func mapping(map: Map) {
         id            <- map["id"]
+        sortId        <- map["sortId"]
         title         <- map["title"]
         originalTitle <- map["original_title"]
         overview      <- map["overview"]
