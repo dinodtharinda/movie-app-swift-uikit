@@ -31,7 +31,19 @@ class TrendingMovieList: Mappable {
     }
 }
 
-class TrendingMovie: Mappable {
+struct TrendingMovie: Mappable,Hashable {
+    init?(map: ObjectMapper.Map) {
+        
+    }
+
+    static func == (lhs: TrendingMovie, rhs: TrendingMovie) -> Bool {
+        return lhs.id == rhs.id
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
+
     var id: Int?
     var sortId: Int?
     var title: String?
@@ -49,7 +61,7 @@ class TrendingMovie: Mappable {
     var video: Bool?
     var softcore: Bool?
 
-    required init?(map: Map) {}
+    
     
     init(
      id: Int?,
@@ -69,7 +81,7 @@ class TrendingMovie: Mappable {
 
     }
 
-    func mapping(map: Map) {
+    mutating func mapping(map: Map) {
         id            <- map["id"]
         sortId        <- map["sortId"]
         title         <- map["title"]

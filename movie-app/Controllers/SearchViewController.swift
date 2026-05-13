@@ -8,21 +8,30 @@
 import UIKit
 
 class SearchViewController: UIViewController {
-
+    
     @IBOutlet private weak var ButtonBack: UIImageView!
     @IBOutlet private weak var tableViewSearch: UITableView!
     
     var movieViewModel = MovieViewModel()
     
-    var data : [TrendingMovie] = []
+    enum Section{
+        case all
+    }
+    
+    var dataSource: UITableViewDiffableDataSource<Section,TrendingMovie>!
+    
+    //    var data : [TrendingMovie] = []
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-        setupCollectionView()
+        setupTableView()
+        configureDataSource()
         getTrendingMovie()
         setupBackButton()
         self.navigationController?.isNavigationBarHidden = true
     }
-
+    
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
@@ -30,50 +39,60 @@ class SearchViewController: UIViewController {
     }
     
     
-    func setupBackButton(){
-        ButtonBack.isUserInteractionEnabled = true
+    func setupTableView(){
+        tableViewSearch.delegate = self
+        //        tableViewSearch.dataSource = self
         
-        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(pressedButton))
+        MovieTableViewCell.register(inTableView: tableViewSearch)
+        
+    }
+    private func configureDataSource(){
+        dataSource = UITableViewDiffableDataSource<Section,TrendingMovie>(
+            tableView: tableViewSearch,
+            cellProvider: { tableView, indexPath, movie -> UITableViewCell in
+                let cell = MovieTableViewCell.dequeue(from: tableView,movie)
+                return cell
                 
-                // 3. Add it to the label
-        ButtonBack.addGestureRecognizer(tapGesture)
+            }
+        )
+        
+    }
+    
+    func getTrendingMovie() {
+        Task {
+            
+            
+            await MainActor.run {
+                guard let movies = movieViewModel.tredingMovies, !movies.isEmpty else { return }
+                var snapshot = NSDiffableDataSourceSnapshot<Section, TrendingMovie>()
+                snapshot.appendSections([.all])
+                snapshot.appendItems(movies)
+                dataSource.apply(snapshot, animatingDifferences: true)
+            }
+
+            await movieViewModel.getTrendingMovies()
+
+            await MainActor.run {
+                guard let movies = movieViewModel.tredingMovies, !movies.isEmpty else { return }
+                var snapshot = NSDiffableDataSourceSnapshot<Section, TrendingMovie>()
+                snapshot.appendSections([.all])
+                snapshot.appendItems(movies)
+                dataSource.apply(snapshot, animatingDifferences: true)
+            }
+        }
     }
     
     @objc func pressedButton() {
         self.navigationController!.popViewController(animated: true)
     }
     
-    func setupCollectionView(){
-        tableViewSearch.delegate = self
-        tableViewSearch.dataSource = self
+    func setupBackButton(){
+        ButtonBack.isUserInteractionEnabled = true
         
-        MovieTableViewCell.register(inTableView: tableViewSearch)
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(pressedButton))
         
-    }
-    
-    func getTrendingMovie(){
-        DispatchQueue.main.async { [weak self] in
-            guard let self = self else { return }
-            
-            if let movies = self.movieViewModel.tredingMovies , !movies.isEmpty{
-                self.data = movies
-                
-                reloadData()
-            }
-        }
-        
-        DispatchQueue.global(qos: .background).async { [self] in
-            Task{
-                await movieViewModel.getTrendingMovies()
-                
-                Task { @MainActor in
-                    self.data = movieViewModel.tredingMovies
-                    reloadData()
-                }
-                
-            }
-            
-        }
+        // 3. Add it to the label
+        ButtonBack.addGestureRecognizer(tapGesture)
     }
     
     func reloadData(){
@@ -81,7 +100,7 @@ class SearchViewController: UIViewController {
             guard let `self` = self else { return }
             self.tableViewSearch.reloadData()
         }
-       
+        
     }
     
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
@@ -94,29 +113,29 @@ class SearchViewController: UIViewController {
         }
     }
     
-
-
+    
+    
 }
 
 
-extension SearchViewController : UITableViewDataSource{
-    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return data.count
-    }
-
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let  cell = MovieTableViewCell.dequeue(from: tableView, data[indexPath.row])
-        
-        return cell
-    }
-    
-    
-    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 153
-    }
-
-    
-}
+//extension SearchViewController : UITableViewDataSource{
+//    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+//        return data.count
+//    }
+//
+//    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+//        let  cell = MovieTableViewCell.dequeue(from: tableView, data[indexPath.row])
+//
+//        return cell
+//    }
+//
+//
+//    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+//        return 153
+//    }
+//
+//
+//}
 
 extension SearchViewController : UITableViewDelegate{
     func tableView(
@@ -128,13 +147,21 @@ extension SearchViewController : UITableViewDelegate{
             withIdentifier: "DetailsViewController"
         ) as! DetailsViewController
         
-        destinationVC.movie = data[indexPath.row]
         
         
-        self.navigationController?.pushViewController(destinationVC, animated: true)
-//        performSegue(
-//            withIdentifier: "showDetailsScreen",
-//            sender: data[indexPath.row]
-//        )
+//        destinationVC.movie = data[indexPath.row]
+        if let selectedMovie = dataSource.itemIdentifier(for: indexPath){
+            self.navigationController?.pushViewController(destinationVC, animated: true)
+
+        }
+        
+                //        performSegue(
+        //            withIdentifier: "showDetailsScreen",
+        //            sender: data[indexPath.row]
+        //        )
+    }
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        153
     }
 }
