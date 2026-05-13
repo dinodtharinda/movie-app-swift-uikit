@@ -6,6 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		4335B3452F9B6084000F7F32 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 4335B3442F9B6084000F7F32 /* Alamofire */; };
+		4335B3482F9B6142000F7F32 /* ObjectMapper in Frameworks */ = {isa = PBXBuildFile; productRef = 4335B3472F9B6142000F7F32 /* ObjectMapper */; };
+		437EE9242F9B771B00D553BC /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = 437EE9232F9B771B00D553BC /* SDWebImage */; };
+		438EF17B2FA06E9B001FE6BE /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 438EF17A2FA06E9B001FE6BE /* GRDB */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		431DDB142F9A21700056C282 /* movie-app.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "movie-app.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -36,6 +43,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				437EE9242F9B771B00D553BC /* SDWebImage in Frameworks */,
+				4335B3482F9B6142000F7F32 /* ObjectMapper in Frameworks */,
+				4335B3452F9B6084000F7F32 /* Alamofire in Frameworks */,
+				438EF17B2FA06E9B001FE6BE /* GRDB in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +89,10 @@
 			);
 			name = "movie-app";
 			packageProductDependencies = (
+				4335B3442F9B6084000F7F32 /* Alamofire */,
+				4335B3472F9B6142000F7F32 /* ObjectMapper */,
+				437EE9232F9B771B00D553BC /* SDWebImage */,
+				438EF17A2FA06E9B001FE6BE /* GRDB */,
 			);
 			productName = "movie-app";
 			productReference = 431DDB142F9A21700056C282 /* movie-app.app */;
@@ -107,6 +122,12 @@
 			);
 			mainGroup = 431DDB0B2F9A21700056C282;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4335B3432F9B6084000F7F32 /* XCRemoteSwiftPackageReference "Alamofire" */,
+				4335B3462F9B6142000F7F32 /* XCRemoteSwiftPackageReference "ObjectMapper" */,
+				437EE9222F9B771B00D553BC /* XCRemoteSwiftPackageReference "SDWebImage" */,
+				438EF1792FA06E9B001FE6BE /* XCRemoteSwiftPackageReference "GRDB" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 431DDB152F9A21700056C282 /* Products */;
 			projectDirPath = "";
@@ -337,6 +358,64 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4335B3432F9B6084000F7F32 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.11.2;
+			};
+		};
+		4335B3462F9B6142000F7F32 /* XCRemoteSwiftPackageReference "ObjectMapper" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/tristanhimmelman/ObjectMapper";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.4.3;
+			};
+		};
+		437EE9222F9B771B00D553BC /* XCRemoteSwiftPackageReference "SDWebImage" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SDWebImage/SDWebImage";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.21.7;
+			};
+		};
+		438EF1792FA06E9B001FE6BE /* XCRemoteSwiftPackageReference "GRDB" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/groue/GRDB.swift";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4335B3442F9B6084000F7F32 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4335B3432F9B6084000F7F32 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+		4335B3472F9B6142000F7F32 /* ObjectMapper */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4335B3462F9B6142000F7F32 /* XCRemoteSwiftPackageReference "ObjectMapper" */;
+			productName = ObjectMapper;
+		};
+		437EE9232F9B771B00D553BC /* SDWebImage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 437EE9222F9B771B00D553BC /* XCRemoteSwiftPackageReference "SDWebImage" */;
+			productName = SDWebImage;
+		};
+		438EF17A2FA06E9B001FE6BE /* GRDB */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 438EF1792FA06E9B001FE6BE /* XCRemoteSwiftPackageReference "GRDB" */;
+			productName = GRDB;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 431DDB0C2F9A21700056C282 /* Project object */;
 }
